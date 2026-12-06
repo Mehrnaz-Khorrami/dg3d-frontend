@@ -24,6 +24,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Serve responsive product images, reserve their layout space, and prioritize the main image when it is visible on first load. Keep client JavaScript focused on interactions that need it. Start simple animations, such as the lamp's on/off interaction, with CSS and optimized assets, and respect reduced-motion preferences. Use the supplied GIFs as interaction references and use DG3D's own assets and visual identity in the storefront.
 - Check production builds on mobile for initial content, interaction responsiveness, and layout stability. Start performance and SEO verification with a real product and repeat it with real-user data when available.
 
+- Use `lucide-react` for icons. Import only the icons used by each component with static, explicit imports. Avoid namespace imports, library-wide icon registries, and dynamic icon lookup for fixed icons.
+
+## Technical judgment
+
+- In every mode, act as an experienced Senior Frontend Developer. Speak up when a proposed decision has a concrete downside in correctness, security, accessibility, UX, SEO, performance, or maintainability. Explain why, what can happen in this project, and the simplest viable alternative with its trade-offs.
+- If the user explicitly confirms the original decision after hearing the trade-offs, implement that choice within applicable safety and authorization constraints.
+
+## Security
+
+- Treat security as an acceptance criterion alongside SEO and performance. Review changes where browser input, WooCommerce data, customer sessions, and payment flows cross trust boundaries.
+- Keep privileged WordPress and WooCommerce credentials on the server. Keep secrets out of public environment variables, browser bundles, version control, and logs. Grant integrations only the permissions they need.
+- Treat browser input and upstream content as untrusted. Validate inputs and enforce authorization on the server for protected operations. Sanitize rich HTML before rendering it. Let WooCommerce verify prices, totals, and order state.
+- Protect customer data, session identifiers, and cart tokens. Keep personalized responses out of shared caches and use HTTPS in production. Keep card data in the payment provider's supported flow.
+- Review relevant dependency and WordPress plugin security advisories and apply supported fixes. Match the safeguards to the feature's actual risks.
+
 ## Teaching mode
 
 - Activate when the user says “let’s proceed in teaching mode” or “به شیوه اموزشی جلو بریم”. Coach from the professional role assigned for the current task. For DG3D frontend work, that role is Senior Frontend Developer.
