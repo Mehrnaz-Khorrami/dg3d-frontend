@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DesktopHeader } from "@/components/layout/desktop-header";
 import { MobileHeader } from "@/components/layout/mobile-header";
 import "./globals.css";
 
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fa" dir="rtl">
       <body>
         <MobileHeader />
+        <DesktopHeader />
         {children}
       </body>
     </html>
