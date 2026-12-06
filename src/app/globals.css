@@ -1,11 +1,16 @@
+:root {
+  --color-background: #faf8f4;
+  --color-text: #000000;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  color: #24201e;
-  background: #faf8f4;
+  color: var(--color-text);
+  background-color: var(--color-background);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
 }
