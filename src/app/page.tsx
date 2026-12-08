@@ -1,8 +1,10 @@
+import { HeroBanner } from "@/components/home/HeroBanner";
+import styles from "./page.module.css";
+
 export default function Home() {
   return (
-    <main>
-      <h1><bdi>DG3D</bdi></h1>
-      <p>فروشگاه محصولات چاپ سه‌بعدی</p>
+    <main className={styles.home}>
+      <HeroBanner />
     </main>
   );
 }

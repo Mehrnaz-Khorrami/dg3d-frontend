@@ -1,0 +1,7 @@
+.home {
+  display: grid;
+  flex: 1;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding: 0;
+}
