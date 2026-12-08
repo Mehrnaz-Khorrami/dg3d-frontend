@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { DesktopHeader } from "@/components/layout/desktop-header";
-import { MobileHeader } from "@/components/layout/mobile-header";
+import { DesktopHeader } from "@/components/layout/DesktopHeader";
+import { MobileHeader } from "@/components/layout/MobileHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
