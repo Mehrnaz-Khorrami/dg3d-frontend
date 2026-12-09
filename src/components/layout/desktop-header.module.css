@@ -8,8 +8,8 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     column-gap: 1.5rem;
-    min-block-size: 5rem;
-    margin-inline: 100px;
+    min-block-size: var(--site-header-height);
+    margin-inline: var(--page-gutter);
     border-block-end: 1px solid #d4d4d4;
   }
 }

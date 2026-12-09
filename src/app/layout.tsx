@@ -12,8 +12,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <MobileHeader />
-        <DesktopHeader />
+        <div className="site-header" data-site-header>
+          <MobileHeader />
+          <DesktopHeader />
+        </div>
         {children}
       </body>
     </html>

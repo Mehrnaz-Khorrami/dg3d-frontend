@@ -164,6 +164,8 @@
   }
 
   .media::after,
+  .lampImage,
+  .lampPhoto::after,
   .content,
   .switchTrack {
     transition: background-color var(--lamp-transition);
@@ -210,14 +212,13 @@
   }
 
   .media::after {
-    inset: 0 0 0 auto;
-    inline-size: clamp(3rem, 7vw, 7rem);
-    block-size: auto;
-    mask-image: linear-gradient(to right, transparent, #000);
+    display: none;
   }
 
   .content {
     grid-area: 1 / 1;
+    z-index: 1;
+    background-color: transparent;
     padding-block-end: clamp(3.75rem, 5vw, 5rem);
   }
 
@@ -247,4 +248,90 @@
     font-size: clamp(1.1rem, 2.1vw, 1.6rem);
     margin-bottom: 80px;
   }
+}
+
+.lampImage,
+.lampPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 48rem) {
+  .lampImage {
+    inset: 0 auto 0 0;
+    width: 200%;
+    overflow: hidden;
+    background-color: var(--hero-background);
+  }
+
+  .lampPhoto {
+    inset: 0 auto 0 0;
+    width: var(--lighting-photo-width, 50%);
+  }
+
+  .lampPhoto::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(35%, clamp(3rem, 7vw, 7rem));
+    background-color: var(--hero-background);
+    mask-image: linear-gradient(to right, transparent, #000);
+    opacity: var(--lighting-edge-opacity, 1);
+    pointer-events: none;
+  }
+
+  :global([data-lighting-moving]) .content:not(:has(:focus-visible)) {
+    clip-path: var(--hero-content-clip, none);
+  }
+
+  :global([data-lighting-moving]) .content:not(:has(:focus-visible)) > :not(.actions),
+  :global([data-lighting-moving]) .content:not(:has(:focus-visible)) .actions > * {
+    transform: translateX(var(--hero-content-shift, 0px));
+  }
+
+  :global([data-lighting-moving]) .lampImage:has(.onImage[data-ready="true"][data-visible="false"]) {
+    --hero-background: color-mix(
+      in srgb,
+      var(--hero-desktop-background),
+      var(--hero-desktop-on-background) var(--lighting-on-percent)
+    );
+  }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .content {
+    transition: opacity 220ms ease-in-out;
+  }
+}
+
+.scrollForMore {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scrollForMore:hover {
+  text-decoration: underline;
+}
+
+:global([data-lighting-moving]) .lampImage {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  width: var(--lighting-width);
+  height: var(--lighting-height);
+  transform: var(--lighting-transform);
+  pointer-events: none;
+}
+
+:global([data-lighting-moving]) .onImage[data-ready="true"][data-visible="false"] {
+  opacity: var(--lighting-opacity, 0);
+  transition: none;
+}
+
+:global([data-lighting-moving]) .content:not(:has(:focus-visible)) {
+  opacity: var(--hero-content-opacity, 1);
+}
+
+:global([data-lighting-moving]) .media::after {
+  opacity: var(--hero-content-opacity, 1);
 }

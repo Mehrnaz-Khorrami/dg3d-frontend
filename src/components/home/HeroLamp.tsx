@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import ArrowDown from "lucide-react/icons/arrow-down";
 import Power from "lucide-react/icons/power";
 import styles from "./hero-banner.module.css";
+import { useLightingScroll } from "./useLightingScroll";
 
 type LampState = {
   source: string;
@@ -22,12 +23,19 @@ type HeroLampProps = {
 export function HeroLamp({ on, off, children, productLink }: HeroLampProps) {
   const [wantsLightOn, setWantsLightOn] = useState(false);
   const [onImageReady, setOnImageReady] = useState(false);
+  const source = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const movingImage = useRef<HTMLDivElement>(null);
+  const turnOn = useCallback(() => setWantsLightOn(true), []);
+  useLightingScroll({ source, image: movingImage, content }, turnOn);
+
   const isOn = wantsLightOn && onImageReady;
   const lamp = isOn ? on : off;
   const imageSizes = "(min-width: 48rem) 50vw, 100vw";
   const background = {
     "--hero-mobile-background": lamp.mobileBackground,
     "--hero-desktop-background": lamp.desktopBackground,
+    "--hero-desktop-on-background": on.desktopBackground,
   } as CSSProperties;
 
   return (
@@ -36,41 +44,38 @@ export function HeroLamp({ on, off, children, productLink }: HeroLampProps) {
       aria-labelledby="hero-title"
       style={background}
     >
-      <div className={styles.media}>
-        <Image
-          src={off.source}
-          alt={isOn ? "آباژور موج در حالت روشن" : "آباژور موج در حالت خاموش"}
-          className={styles.image}
-          fill
-          sizes={imageSizes}
-          loading="eager"
-          fetchPriority="high"
-        />
-        {(wantsLightOn || onImageReady) && (
-          <Image
-            src={on.source}
-            alt=""
-            className={`${styles.image} ${styles.onImage}`}
-            data-visible={isOn}
-            fill
-            sizes={imageSizes}
-            loading="eager"
-            onLoad={({ currentTarget: image }) => {
-              // Give the browser a frame to establish the hidden layer.
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  if (image.isConnected) setOnImageReady(true);
-                });
-              });
-            }}
-            onError={() => {
-              setOnImageReady(false);
-              setWantsLightOn(false);
-            }}
-          />
-        )}
+      <div ref={source} className={styles.media}>
+        <div ref={movingImage} className={styles.lampImage}>
+          <div className={styles.lampPhoto}>
+            <Image
+              src={off.source}
+              alt={isOn ? "آباژور موج در حالت روشن" : "آباژور موج در حالت خاموش"}
+              className={styles.image}
+              fill
+              sizes={imageSizes}
+              loading="eager"
+              fetchPriority="high"
+            />
+            <Image
+              src={on.source}
+              alt=""
+              className={`${styles.image} ${styles.onImage}`}
+              data-visible={isOn}
+              data-ready={onImageReady}
+              fill
+              sizes={imageSizes}
+              loading="eager"
+              fetchPriority="low"
+              onLoad={() => setOnImageReady(true)}
+              onError={() => {
+                setOnImageReady(false);
+                setWantsLightOn(false);
+              }}
+            />
+          </div>
+        </div>
       </div>
-      <div className={styles.content}>
+      <div ref={content} className={styles.content}>
         {children}
         <div className={styles.actions}>
           {productLink}
@@ -93,10 +98,10 @@ export function HeroLamp({ on, off, children, productLink }: HeroLampProps) {
             </span>
           </button>
         </div>
-        <p className={styles.scrollForMore}>
+        <a href="#collections" className={styles.scrollForMore}>
           برای مشاهده بیشتر اسکرول کنید
           <ArrowDown size={20} aria-hidden="true" />
-        </p>
+        </a>
       </div>
     </section>
   );

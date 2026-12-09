@@ -1,7 +1,10 @@
 .home {
-  display: grid;
   flex: 1;
-  max-inline-size: none;
-  margin-inline: 0;
-  padding: 0;
+  padding-block: 0;
+}
+
+.heroFrame {
+  display: grid;
+  min-block-size: calc(100svh - var(--site-header-height));
+  margin-inline: calc(-1 * var(--page-gutter));
 }
